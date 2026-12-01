@@ -60,7 +60,7 @@
     "stars": 6,
     "forks": 0,
     "language": "Kotlin",
-    "lastUpdated": "2026-11-27T14:43:32Z",
+    "lastUpdated": "2026-12-01T08:19:14Z",
     "isPublic": true,
     "featured": false,
     "status": "Active"
@@ -78,7 +78,7 @@
     "stars": 4,
     "forks": 0,
     "language": "TypeScript",
-    "lastUpdated": "2026-11-29T11:51:23Z",
+    "lastUpdated": "2026-11-30T13:29:28Z",
     "isPublic": true,
     "featured": false,
     "status": "Active"
@@ -96,7 +96,7 @@
     "stars": 0,
     "forks": 0,
     "language": "Python",
-    "lastUpdated": "2026-11-27T14:42:42Z",
+    "lastUpdated": "2026-12-01T08:12:00Z",
     "isPublic": true,
     "featured": false,
     "status": "Active"
@@ -114,7 +114,7 @@
     "stars": 0,
     "forks": 0,
     "language": "TypeScript",
-    "lastUpdated": "2026-11-28T23:50:50Z",
+    "lastUpdated": "2026-11-30T00:35:41Z",
     "isPublic": true,
     "featured": false,
     "status": "Active"
@@ -184,7 +184,7 @@
     "stars": 2,
     "forks": 0,
     "language": "Python",
-    "lastUpdated": "2026-11-29T22:18:50Z",
+    "lastUpdated": "2026-12-01T06:00:49Z",
     "isPublic": true,
     "featured": false,
     "status": "Active"
@@ -334,24 +334,6 @@
     "status": "Active"
   },
   {
-    "id": "BizzChat",
-    "title": "BizzChat",
-    "description": "A TypeScript project.",
-    "category": "web",
-    "technologies": [
-      "TypeScript"
-    ],
-    "liveUrl": "https://bizz-chat-frontend.vercel.app",
-    "codeUrl": "https://github.com/rajeet-04/BizzChat",
-    "stars": 0,
-    "forks": 1,
-    "language": "TypeScript",
-    "lastUpdated": "2026-06-04T02:12:55Z",
-    "isPublic": true,
-    "featured": false,
-    "status": "Active"
-  },
-  {
     "id": "BlindUnfold",
     "title": "BlindUnfold",
     "description": "A Realtime Vision for Visually Impaired Students",
@@ -473,6 +455,24 @@
     "forks": 0,
     "language": "Python",
     "lastUpdated": "2026-04-13T22:28:08Z",
+    "isPublic": true,
+    "featured": false,
+    "status": "Active"
+  },
+  {
+    "id": "BizzChat",
+    "title": "BizzChat",
+    "description": "A TypeScript project.",
+    "category": "web",
+    "technologies": [
+      "TypeScript"
+    ],
+    "liveUrl": "https://bizz-chat-frontend.vercel.app",
+    "codeUrl": "https://github.com/rajeet-04/BizzChat",
+    "stars": 0,
+    "forks": 1,
+    "language": "TypeScript",
+    "lastUpdated": "2026-06-04T02:12:55Z",
     "isPublic": true,
     "featured": false,
     "status": "Active"

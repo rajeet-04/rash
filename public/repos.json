@@ -78,7 +78,7 @@
     "stars": 4,
     "forks": 0,
     "language": "TypeScript",
-    "lastUpdated": "2026-12-09T16:31:07Z",
+    "lastUpdated": "2026-12-10T18:01:52Z",
     "isPublic": true,
     "featured": false,
     "status": "Active"
@@ -96,7 +96,7 @@
     "stars": 0,
     "forks": 0,
     "language": "Python",
-    "lastUpdated": "2026-12-08T05:40:04Z",
+    "lastUpdated": "2026-12-10T16:29:04Z",
     "isPublic": true,
     "featured": false,
     "status": "Active"
@@ -114,7 +114,7 @@
     "stars": 0,
     "forks": 0,
     "language": "TypeScript",
-    "lastUpdated": "2026-12-09T03:51:18Z",
+    "lastUpdated": "2026-12-10T07:46:55Z",
     "isPublic": true,
     "featured": false,
     "status": "Active"
@@ -184,7 +184,7 @@
     "stars": 2,
     "forks": 0,
     "language": "Python",
-    "lastUpdated": "2026-12-09T16:55:32Z",
+    "lastUpdated": "2026-12-10T18:12:35Z",
     "isPublic": true,
     "featured": false,
     "status": "Active"
@@ -496,24 +496,6 @@
     "status": "Active"
   },
   {
-    "id": "Payroll-AI-webapp",
-    "title": "Payroll AI Webapp",
-    "description": "A TypeScript project.",
-    "category": "web",
-    "technologies": [
-      "TypeScript"
-    ],
-    "liveUrl": "https://payroll-ai-webapp.vercel.app",
-    "codeUrl": "https://github.com/rajeet-04/Payroll-AI-webapp",
-    "stars": 1,
-    "forks": 0,
-    "language": "TypeScript",
-    "lastUpdated": "2025-12-10T18:44:17Z",
-    "isPublic": true,
-    "featured": false,
-    "status": "Active"
-  },
-  {
     "id": "gistify",
     "title": "Gistify",
     "description": "An AI powered webpage summarizer",
@@ -651,6 +633,24 @@
     "forks": 0,
     "language": "Python",
     "lastUpdated": "2025-12-24T09:27:45Z",
+    "isPublic": true,
+    "featured": false,
+    "status": "Active"
+  },
+  {
+    "id": "Payroll-AI-webapp",
+    "title": "Payroll AI Webapp",
+    "description": "A TypeScript project.",
+    "category": "web",
+    "technologies": [
+      "TypeScript"
+    ],
+    "liveUrl": "https://payroll-ai-webapp.vercel.app",
+    "codeUrl": "https://github.com/rajeet-04/Payroll-AI-webapp",
+    "stars": 1,
+    "forks": 0,
+    "language": "TypeScript",
+    "lastUpdated": "2025-12-10T18:44:17Z",
     "isPublic": true,
     "featured": false,
     "status": "Active"

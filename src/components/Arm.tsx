@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { LOADER_DONE } from './Loader'
+import { LOADER_DONE, loaderState } from './Loader'
 
 // A two-link planar arm that reaches for the pointer, solved with inverse kinematics.
 // Coordinates are SVG user units; the base sits near the bottom middle.
@@ -100,7 +100,7 @@ export default function Arm() {
       current.current = { ...REST }
       target.current = { ...REST }
       setPose(solve(REST.x, REST.y))
-    } else if (document.querySelector('.loader')) {
+    } else if (!loaderState.done && document.querySelector('.loader')) {
       // Unfold once the loading screen has cleared, so the move is seen.
       // If the pointer has already moved, keep following it instead.
       window.addEventListener(LOADER_DONE, () => !moved && (target.current = { ...REST }), { once: true })

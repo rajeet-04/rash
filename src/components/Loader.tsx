@@ -9,6 +9,10 @@ import { useEffect, useState } from 'react'
 // browser render the same markup and the screen clears itself even if scripts never run.
 
 export const LOADER_DONE = 'portfolio:loader-done'
+
+// Set once the loader has finished, so anything that mounts later can check it instead of
+// waiting for an event that already fired.
+export const loaderState = { done: false }
 const SEEN_KEY = 'portfolio-loader-seen'
 
 // Traces from the board edge to the chip's pins: [path, delay in seconds].
@@ -31,6 +35,7 @@ export default function Loader() {
 
   useEffect(() => {
     const finish = () => {
+      loaderState.done = true
       setGone(true)
       window.dispatchEvent(new Event(LOADER_DONE))
     }

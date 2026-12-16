@@ -54,21 +54,21 @@ export default function Home() {
       <main>
         <section className="hero wrap" aria-labelledby="name">
           <div className="hero-text">
-            <h1 id="name">
+            <h1 id="name" data-enter="28">
               Rajeet
               <br />
               Ash
             </h1>
-            <p className="headline">
-              {person.headline.split(' · ').map((part, i) => (
-                <span key={part}>
-                  {i > 0 && ' · '}
-                  <span className="nb">{part}</span>
+            <p className="headline" data-enter="14">
+              {/* One part per line, so the wrap is the same with or without the web font. */}
+              {person.headline.split(' · ').map((part) => (
+                <span key={part} className="nb">
+                  {part}
                 </span>
               ))}
             </p>
-            <p className="intro">{person.intro}</p>
-            <div className="actions">
+            <p className="intro" data-enter="10">{person.intro}</p>
+            <div className="actions" data-enter="8">
               <a className="btn" href={`mailto:${person.email}`}>
                 Email me
               </a>

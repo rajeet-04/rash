@@ -13,6 +13,7 @@ export default function Cursor() {
   const ring = useRef<HTMLDivElement>(null)
   const box = useRef<HTMLDivElement>(null)
   const read = useRef<HTMLSpanElement>(null)
+  const corners = useRef<(HTMLElement | null)[]>([])
 
   useEffect(() => {
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)')
@@ -27,6 +28,23 @@ export default function Cursor() {
     let shown = false
     let raf = 0
     let lastRead = ''
+    let size = ''
+
+    // Brackets and readout move with transforms only, and only when the target's size changes,
+    // so a locked reticle costs no layout or style work per frame.
+    const frame = (w: number, h: number) => {
+      const key = `${w}x${h}`
+      if (key === size) return
+      size = key
+      const [tl, tr, bl, br] = corners.current
+      const x = w / 2
+      const y = h / 2
+      if (tl) tl.style.transform = `translate(${-x - 2}px, ${-y - 2}px)`
+      if (tr) tr.style.transform = `translate(${x - 7}px, ${-y - 2}px)`
+      if (bl) bl.style.transform = `translate(${-x - 2}px, ${y - 7}px)`
+      if (br) br.style.transform = `translate(${x - 7}px, ${y - 7}px)`
+      if (read.current) read.current.style.transform = `translate(${-x - 2}px, ${y + 6}px)`
+    }
 
     const place = (el: HTMLElement | null, x: number, y: number) => {
       if (el) el.style.transform = `translate3d(${x}px, ${y}px, 0)`
@@ -35,13 +53,11 @@ export default function Cursor() {
     const tick = () => {
       let tx = p.x
       let ty = p.y
-      const b = box.current
       if (locked && locked.isConnected) {
         const rc = locked.getBoundingClientRect()
         tx = rc.left + rc.width / 2
         ty = rc.top + rc.height / 2
-        b?.style.setProperty('--w', `${Math.round(rc.width + 12)}px`)
-        b?.style.setProperty('--h', `${Math.round(rc.height + 10)}px`)
+        frame(Math.round(rc.width + 12), Math.round(rc.height + 10))
         const label = `${String(Math.round(tx)).padStart(4, '0')} ${String(Math.round(ty)).padStart(4, '0')}`
         if (label !== lastRead && read.current) {
           read.current.textContent = label
@@ -71,8 +87,7 @@ export default function Cursor() {
     const unlock = () => {
       locked = null
       box.current?.classList.remove('locked')
-      box.current?.style.removeProperty('--w')
-      box.current?.style.removeProperty('--h')
+      frame(16, 16) // brackets fold back in around the ring
     }
 
     const onMove = (e: PointerEvent) => {
@@ -98,18 +113,18 @@ export default function Cursor() {
         root.classList.remove('cursor-on')
       }
     }
+    // Press squeezes the reticle; release lets it spring back. Transitions, so rapid clicks retarget.
     const onDown = (e: PointerEvent) => {
-      if (e.pointerType === 'touch') return
-      const b = box.current
-      if (!b) return
-      b.classList.remove('press')
-      void b.offsetWidth // restart the pulse
-      b.classList.add('press')
+      if (e.pointerType !== 'touch') box.current?.classList.add('press')
     }
+    const onUp = () => box.current?.classList.remove('press')
 
     window.addEventListener('pointermove', onMove, { passive: true })
     document.addEventListener('pointerout', onLeave)
     window.addEventListener('pointerdown', onDown, { passive: true })
+    window.addEventListener('pointerup', onUp, { passive: true })
+    window.addEventListener('pointercancel', onUp, { passive: true })
+    frame(16, 16)
     raf = requestAnimationFrame(tick)
 
     return () => {
@@ -117,6 +132,8 @@ export default function Cursor() {
       window.removeEventListener('pointermove', onMove)
       document.removeEventListener('pointerout', onLeave)
       window.removeEventListener('pointerdown', onDown)
+      window.removeEventListener('pointerup', onUp)
+      window.removeEventListener('pointercancel', onUp)
       root.classList.remove('has-cursor', 'cursor-on')
     }
   }, [])
@@ -124,11 +141,11 @@ export default function Cursor() {
   return (
     <div className="cursor" aria-hidden="true">
       <div ref={ring} className="cur-ring">
-        <div ref={box} className="cur-box" onAnimationEnd={(e) => e.currentTarget.classList.remove('press')}>
-          <i className="c tl" />
-          <i className="c tr" />
-          <i className="c bl" />
-          <i className="c br" />
+        <div ref={box} className="cur-box">
+          <span className="cur-circle" />
+          {['tl', 'tr', 'bl', 'br'].map((c, i) => (
+            <i key={c} ref={(el) => void (corners.current[i] = el)} className={`c ${c}`} />
+          ))}
           <span ref={read} className="cur-read" />
         </div>
       </div>

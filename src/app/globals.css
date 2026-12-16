@@ -1,6 +1,20 @@
 /* Palette from a circuit board: soldermask green ground, silkscreen white type,
    gold pads as the one accent. Type is one family, Archivo, with width doing the work. */
+/* A local face sized to Archivo's metrics, so text doesn't reflow when the web font arrives. */
+@font-face {
+  font-family: 'Archivo Fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Helvetica'), local('ArialMT');
+  size-adjust: 96%;
+  ascent-override: 91.5%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
 :root {
+  /* Motion curves (Emil Kowalski's animate skill): strong ease-out for things entering or
+     answering the pointer, strong ease-in-out for things moving across the screen. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ink: #0f2e25;
   --ink-2: #143a2f;
   --line: #3a6b5a;
@@ -9,8 +23,8 @@
   --amber: #e4bd5b;
   --amber-ink: #1b1604;
 
-  --display: 'Archivo Variable', 'Arial Narrow', sans-serif;
-  --body: 'Archivo Variable', system-ui, sans-serif;
+  --display: 'Archivo Variable', 'Archivo Fallback', sans-serif;
+  --body: 'Archivo Variable', 'Archivo Fallback', system-ui, sans-serif;
 
   /* Type scale on a 1.25 ratio from an 18px body. */
   --s-1: 0.889rem;
@@ -21,7 +35,8 @@
   --s4: 2.747rem;
 
   --gutter: clamp(1.25rem, 4vw, 3rem);
-  --measure: 66ch;
+  /* Line lengths in rem, not ch, so they don't change when the web font swaps in. */
+  --measure: 41.25rem;
 }
 
 *,
@@ -182,6 +197,7 @@ a:hover {
 }
 
 .headline {
+  display: grid;
   font-family: var(--display);
   font-size: var(--s2);
   font-weight: 600;
@@ -191,7 +207,7 @@ a:hover {
 }
 
 .intro {
-  max-width: 44ch;
+  max-width: 27.5rem;
   color: var(--paper);
   margin-bottom: 2rem;
 }
@@ -282,11 +298,13 @@ a:hover {
 
 /* The gripper closes for a moment when you click or tap. */
 .arm-hand {
-  transition: transform 0.18s cubic-bezier(0.3, 1.4, 0.5, 1);
+  transition: transform 0.22s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 
+/* Closing answers the click, so it snaps; opening eases back with a small overshoot. */
 .arm-hand.closed {
   transform: scaleY(0.5);
+  transition-duration: 0.12s;
 }
 
 .arm-aim line {
@@ -352,7 +370,7 @@ section[id] {
 
 .kind {
   color: var(--muted);
-  max-width: 28ch;
+  max-width: 17.5rem;
 }
 
 .feat-body {
@@ -558,7 +576,7 @@ section[id] {
 .lede {
   font-size: var(--s1);
   line-height: 1.45;
-  max-width: 54ch;
+  max-width: 33.75rem;
   margin-bottom: 2.5rem;
 }
 
@@ -658,24 +676,42 @@ section[id] {
   }
 }
 
-/* Loading screen: the board powers on, then hands over to the page. */
+/* Entry sequence: the board powers on and a curtain lifts into the hero.
+   Motion runs it from Loader.tsx; these are the resting and starting states. */
 .loader {
   position: fixed;
   inset: 0;
   z-index: 100;
   display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 1rem;
+  place-items: center;
   padding: 1.5rem;
   background: var(--ink);
-  animation: loader-out 0.3s ease-in 1.35s forwards;
+  /* Safety net if scripts never run: the screen clears itself. Loader.tsx turns this off. */
+  animation: loader-fallback 0.4s linear 6s forwards;
+}
+
+.ld-stage {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  width: min(28rem, 88vw);
+}
+
+.ld-board {
+  position: relative;
+  width: 100%;
+  container-type: inline-size;
 }
 
 .board {
-  width: min(28rem, 88vw);
+  display: block;
+  width: 100%;
   height: auto;
   overflow: visible;
+}
+
+.ld-grid {
+  opacity: 0;
 }
 
 .board-trace {
@@ -692,7 +728,6 @@ section[id] {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   filter: drop-shadow(0 0 3px rgb(228 189 91 / 0.7));
-  animation: live 0.5s ease-out forwards;
 }
 
 .board-pin {
@@ -700,88 +735,113 @@ section[id] {
   stroke-width: 2;
 }
 
+.ld-chip {
+  opacity: 0.35;
+}
+
 .chip {
   fill: var(--ink-2);
   stroke: var(--line);
   stroke-width: 2;
-  animation: chip-on 0.3s ease-out 0.65s forwards;
+  transition: stroke 0.35s ease, filter 0.35s ease;
+}
+
+.lit .chip {
+  stroke: var(--amber);
+  filter: drop-shadow(0 0 10px rgb(228 189 91 / 0.35));
 }
 
 .chip-dot {
   fill: var(--line);
 }
 
-.chip-name {
-  fill: var(--paper);
+.led {
+  fill: var(--amber);
+  opacity: 0.25;
+}
+
+.still .led,
+.still .ld-chip,
+.still .ld-grid {
+  opacity: 1;
+}
+
+/* The name sits over the chip, placed in the board's own proportions. */
+.ld-name {
+  position: absolute;
+  left: 32.5%;
+  top: 33.3%;
+  width: 35%;
+  height: 33.3%;
+  display: grid;
+  place-content: center;
+  text-align: center;
   font-family: var(--display);
-  font-size: 26px;
+  font-size: 6.4cqi;
   font-weight: 800;
   font-stretch: 125%;
+  line-height: 1.02;
   letter-spacing: -0.02em;
-  text-anchor: middle;
+  color: var(--paper);
+}
+
+.ld-word {
+  display: block;
+}
+
+.ld-char {
+  display: inline-block;
   opacity: 0;
-  animation: name-on 0.3s ease-out 0.7s forwards;
 }
 
-.led {
-  fill: var(--line);
-  animation: led-on 0.15s steps(1) forwards;
-}
-
-.boot {
+.ld-status {
   display: grid;
+  gap: 0.6rem;
+  width: min(16rem, 70%);
+}
+
+.ld-bar {
+  height: 2px;
+  background: var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.ld-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--amber);
+  box-shadow: 0 0 8px rgb(228 189 91 / 0.6);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.ld-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
   color: var(--muted);
   font-size: var(--s-1);
   font-variant-numeric: tabular-nums;
 }
 
-.boot span {
-  grid-area: 1 / 1;
-  text-align: center;
+.ld-label {
+  animation: ld-label-in 0.25s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.boot-a {
-  animation: hide 0.01s linear 1.1s forwards;
-}
-
-.boot-b {
-  opacity: 0;
+.ld-pct {
   color: var(--amber);
-  animation: show 0.01s linear 1.1s forwards;
+  font-weight: 600;
 }
 
-@keyframes live {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes chip-on {
-  to {
-    stroke: var(--amber);
-    filter: drop-shadow(0 0 10px rgb(228 189 91 / 0.35));
-  }
-}
-@keyframes name-on {
-  to {
-    opacity: 1;
-  }
-}
-@keyframes led-on {
-  to {
-    fill: var(--amber);
-  }
-}
-@keyframes hide {
-  to {
+@keyframes ld-label-in {
+  from {
     opacity: 0;
+    transform: translateY(4px);
   }
 }
-@keyframes show {
-  to {
-    opacity: 1;
-  }
-}
-@keyframes loader-out {
+
+@keyframes loader-fallback {
   to {
     opacity: 0;
     visibility: hidden;
@@ -789,8 +849,8 @@ section[id] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .loader {
-    display: none;
+  .ld-label {
+    animation: none;
   }
 }
 
@@ -853,7 +913,7 @@ section[id] {
 
 .timeline::before {
   transform-origin: top;
-  transition: transform 0.9s ease-out;
+  transition: transform 0.9s var(--ease-out);
 }
 
 .timeline > li::before {
@@ -864,28 +924,46 @@ section[id] {
   transition-delay: 0.1s;
 }
 .timeline > li:nth-child(2)::before {
-  transition-delay: 0.45s;
+  transition-delay: 0.38s;
 }
 .timeline > li:nth-child(3)::before {
-  transition-delay: 0.8s;
+  transition-delay: 0.58s;
 }
 
 /* Nav links: a gold trace draws under the link. */
 .top nav a {
-  background: linear-gradient(var(--amber), var(--amber)) 0 calc(100% - 0.55rem) / 0 2px no-repeat;
-  transition: background-size 0.3s ease, color 0.2s ease;
+  position: relative;
+  transition: color 0.2s ease;
 }
 
-.top nav a:hover,
-.top nav a:focus-visible {
-  background-size: 100% 2px;
+.top nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.55rem;
+  height: 2px;
+  background: var(--amber);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s var(--ease-out);
+}
+
+.top nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .top nav a:hover::after {
+    transform: scaleX(1);
+  }
 }
 
 /* The main button carries a pulse of light across it on hover. */
 .btn {
   position: relative;
   overflow: hidden;
-  transition: transform 0.15s ease, box-shadow 0.3s ease;
+  transition: transform 0.16s var(--ease-out), box-shadow 0.3s ease;
 }
 
 .btn::after {
@@ -900,13 +978,15 @@ section[id] {
   box-shadow: 0 0 0 4px rgb(228 189 91 / 0.18), 0 0 28px rgb(228 189 91 / 0.3);
 }
 
-.btn:hover::after {
-  transform: translateX(120%);
-  transition: transform 0.6s ease;
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover::after {
+    transform: translateX(120%);
+    transition: transform 0.5s var(--ease-in-out);
+  }
 }
 
 .btn:active {
-  transform: translateY(1px);
+  transform: scale(0.97);
 }
 
 /* Fact bullets are gold pads: they glow when the card is hovered. */
@@ -920,15 +1000,21 @@ section[id] {
 }
 
 .feat:hover .facts li:nth-child(2)::before {
-  transition-delay: 0.08s;
+  transition-delay: 0.06s;
 }
 .feat:hover .facts li:nth-child(3)::before {
-  transition-delay: 0.16s;
+  transition-delay: 0.1s;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .btn::after {
     display: none;
+  }
+  .btn:active {
+    transform: none;
+  }
+  .top nav a::after {
+    transition: none;
   }
 }
 
@@ -959,7 +1045,7 @@ section[id] {
   border: 1px solid rgb(127 214 176 / 0.16);
   border-radius: 14px;
   box-shadow: inset 0 1px 0 rgb(241 239 230 / 0.06);
-  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease;
+  transition: transform 0.3s var(--ease-out), border-color 0.3s ease;
 }
 
 .feat[data-glass] {
@@ -1024,8 +1110,10 @@ section[id] {
   border-color: rgb(127 214 176 / 0.28);
 }
 
-[data-glass]:hover::after {
-  animation: glass-trace 1.1s cubic-bezier(0.45, 0, 0.25, 1) forwards;
+@media (hover: hover) and (pointer: fine) {
+  [data-glass]:hover::after {
+    animation: glass-trace 0.8s var(--ease-in-out) forwards;
+  }
 }
 
 @keyframes glass-trace {
@@ -1049,7 +1137,7 @@ section[id] {
     transition: border-color 0.3s ease;
   }
   [data-glass]:hover::after {
-    animation: none;
+    animation: none !important;
   }
 }
 
@@ -1103,53 +1191,59 @@ html.cursor-on .cur-ring {
   position: absolute;
   left: 0;
   top: 0;
-  width: var(--w, 30px);
-  height: var(--h, 30px);
-  transform: translate(-50%, -50%);
+  transition: scale 0.22s var(--ease-out);
+}
+
+/* Pressing is deliberate and slower to show; the release snaps back. */
+.cur-box.press {
+  scale: 0.86;
+  transition-duration: 0.12s;
+}
+
+.cur-circle {
+  position: absolute;
+  left: -15px;
+  top: -15px;
+  width: 30px;
+  height: 30px;
   border: 1.5px solid rgb(241 239 230 / 0.55);
   border-radius: 50%;
   transition:
-    width 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
-    height 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
-    border-radius 0.22s ease,
-    border-color 0.22s ease;
+    opacity 0.18s var(--ease-out),
+    scale 0.2s var(--ease-out);
 }
 
-.cur-box.locked {
-  border-radius: 3px;
-  border-color: rgb(228 189 91 / 0.18);
+.cur-box.locked .cur-circle {
+  opacity: 0;
+  scale: 0.6;
 }
 
 .cur-box .c {
   position: absolute;
+  left: 0;
+  top: 0;
   width: 9px;
   height: 9px;
   border: 0 solid var(--amber);
   opacity: 0;
-  transition: opacity 0.18s ease;
+  transition:
+    transform 0.22s var(--ease-out),
+    opacity 0.18s var(--ease-out);
 }
 
 .cur-box .tl {
-  top: -2px;
-  left: -2px;
   border-top-width: 2px;
   border-left-width: 2px;
 }
 .cur-box .tr {
-  top: -2px;
-  right: -2px;
   border-top-width: 2px;
   border-right-width: 2px;
 }
 .cur-box .bl {
-  bottom: -2px;
-  left: -2px;
   border-bottom-width: 2px;
   border-left-width: 2px;
 }
 .cur-box .br {
-  bottom: -2px;
-  right: -2px;
   border-bottom-width: 2px;
   border-right-width: 2px;
 }
@@ -1160,43 +1254,30 @@ html.cursor-on .cur-ring {
 
 .cur-read {
   position: absolute;
-  left: -2px;
-  top: calc(100% + 6px);
+  left: 0;
+  top: 0;
   font: 500 10px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   letter-spacing: 0.04em;
   color: var(--amber);
   white-space: nowrap;
   opacity: 0;
-  transition: opacity 0.18s ease;
+  transition:
+    transform 0.22s var(--ease-out),
+    opacity 0.18s var(--ease-out);
 }
 
 .cur-box.locked .cur-read {
   opacity: 0.85;
 }
 
-.cur-box.press {
-  animation: cur-press 0.38s ease-out;
-}
-
-@keyframes cur-press {
-  0% {
-    scale: 1;
-    box-shadow: 0 0 0 0 rgb(228 189 91 / 0.55);
-  }
-  35% {
-    scale: 0.8;
-  }
-  100% {
-    scale: 1;
-    box-shadow: 0 0 0 12px rgb(228 189 91 / 0);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .cur-box {
-    transition: none;
+  .cur-box,
+  .cur-box .c,
+  .cur-read,
+  .cur-circle {
+    transition: opacity 0.18s ease;
   }
   .cur-box.press {
-    animation: none;
+    scale: none;
   }
 }

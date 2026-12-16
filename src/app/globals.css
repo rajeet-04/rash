@@ -676,168 +676,250 @@ section[id] {
   }
 }
 
-/* Entry sequence: the board powers on and a curtain lifts into the hero.
-   Motion runs it from Loader.tsx; these are the resting and starting states. */
+/* Entry sequence, told as code: an editor types a module about Rajeet, a terminal builds it,
+   and the name string becomes the hero title. Motion runs it from Loader.tsx; these are the
+   resting and starting states. The code uses the system monospace face, so no web font has to
+   load before it can be measured or typed. */
 .loader {
   position: fixed;
   inset: 0;
   z-index: 100;
   display: grid;
   place-items: center;
-  padding: 1.5rem;
-  background: var(--ink);
+  padding: 1rem;
+  background:
+    radial-gradient(60rem 40rem at 50% 45%, rgb(127 214 176 / 0.06), transparent 70%),
+    var(--ink);
   /* Safety net if scripts never run: the screen clears itself. Loader.tsx turns this off. */
-  animation: loader-fallback 0.4s linear 6s forwards;
+  animation: loader-fallback 0.4s linear 6.5s forwards;
 }
 
-.ld-stage {
-  display: grid;
-  justify-items: center;
-  gap: 1.5rem;
-  width: min(28rem, 88vw);
-}
-
-.ld-board {
-  position: relative;
-  width: 100%;
-  container-type: inline-size;
-}
-
-.board {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.ld-grid {
-  opacity: 0;
-}
-
-.board-trace {
-  fill: none;
-  stroke: var(--line);
-  stroke-width: 2;
-}
-
-.board-live {
-  fill: none;
-  stroke: var(--amber);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  filter: drop-shadow(0 0 3px rgb(228 189 91 / 0.7));
-}
-
-.board-pin {
-  stroke: var(--muted);
-  stroke-width: 2;
-}
-
-.ld-chip {
-  opacity: 0.35;
-}
-
-.chip {
-  fill: var(--ink-2);
-  stroke: var(--line);
-  stroke-width: 2;
-  transition: stroke 0.35s ease, filter 0.35s ease;
-}
-
-.lit .chip {
-  stroke: var(--amber);
-  filter: drop-shadow(0 0 10px rgb(228 189 91 / 0.35));
-}
-
-.chip-dot {
-  fill: var(--line);
-}
-
-.led {
-  fill: var(--amber);
-  opacity: 0.25;
-}
-
-.still .led,
-.still .ld-chip,
-.still .ld-grid {
-  opacity: 1;
-}
-
-/* The name sits over the chip, placed in the board's own proportions. */
-.ld-name {
-  position: absolute;
-  left: 32.5%;
-  top: 33.3%;
-  width: 35%;
-  height: 33.3%;
-  display: grid;
-  place-content: center;
-  text-align: center;
-  font-family: var(--display);
-  font-size: 6.4cqi;
-  font-weight: 800;
-  font-stretch: 125%;
-  line-height: 1.02;
-  letter-spacing: -0.02em;
+.ld-win {
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  width: min(46rem, 100%);
+  font: 400 clamp(10.5px, 2.85vw, 15.5px) / 1.7 var(--mono);
   color: var(--paper);
-}
-
-.ld-word {
-  display: block;
-}
-
-.ld-char {
-  display: inline-block;
+  background: rgb(20 58 47 / 0.72);
+  border: 1px solid rgb(127 214 176 / 0.18);
+  border-radius: 14px;
+  box-shadow:
+    0 30px 80px -30px rgb(0 0 0 / 0.6),
+    inset 0 1px 0 rgb(241 239 230 / 0.06);
+  overflow: hidden;
   opacity: 0;
 }
 
-.ld-status {
-  display: grid;
-  gap: 0.6rem;
-  width: min(16rem, 70%);
+.ld-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  padding: 0.55em 1em;
+  border-bottom: 1px solid rgb(127 214 176 / 0.12);
+  font-size: 0.86em;
+  color: var(--muted);
 }
 
-.ld-bar {
-  height: 2px;
+.ld-dots {
+  display: flex;
+  gap: 0.45em;
+}
+
+.ld-dots i {
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 50%;
   background: var(--line);
+}
+
+.ld-tab {
+  color: var(--paper);
+  padding-bottom: 0.1em;
+  border-bottom: 2px solid var(--amber);
+}
+
+.ld-path {
+  margin-left: auto;
+}
+
+.ld-code {
+  display: flex;
+  gap: 1.2em;
+  padding: 1em 1.2em 1.1em 0.8em;
+}
+
+.ld-gutter {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  min-width: 1.5ch;
+  text-align: right;
+  color: rgb(169 194 182 / 0.45);
+  user-select: none;
+}
+
+.ld-src {
+  position: relative;
+  min-width: 0;
+  white-space: pre;
+}
+
+.ld-ln {
+  display: block;
+  width: max-content;
+  clip-path: inset(0 100% 0 0);
+}
+
+.t-kw {
+  color: #7fd6b0;
+}
+.t-id {
+  color: var(--paper);
+  font-weight: 600;
+}
+.t-key {
+  color: #b9d7c9;
+}
+.t-p {
+  color: var(--muted);
+}
+.t-str,
+.t-name {
+  color: var(--amber);
+}
+.t-name {
+  display: inline-block;
+}
+
+.ld-caret {
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  width: 0.6ch;
+  height: 1.3em;
+  background: var(--amber);
+  animation: ld-blink 1s steps(1) infinite;
+}
+
+.ld-term {
+  padding: 0.9em 1.2em 1.1em;
+  border-top: 1px solid rgb(127 214 176 / 0.12);
+  background: rgb(15 46 37 / 0.55);
+  white-space: pre;
+}
+
+.ld-prompt,
+.ld-done {
+  margin: 0;
+}
+
+.ld-cmd-wrap {
+  position: relative;
+}
+
+.ld-cmd {
+  display: inline-block;
+  clip-path: inset(0 100% 0 0);
+}
+
+.ld-cmd-wrap .ld-caret {
+  visibility: hidden;
+  top: 0.05em;
+}
+
+.ld-log {
+  list-style: none;
+  margin: 0.35em 0 0;
+  padding: 0;
+}
+
+.ld-log li {
+  display: flex;
+  align-items: center;
+  gap: 0.8ch;
+  opacity: 0;
+}
+
+.ld-mark {
+  display: inline-block;
+  width: 1.2ch;
+  text-align: center;
+}
+
+.log-run .ld-mark {
+  color: var(--muted);
+}
+.log-ok .ld-mark,
+.ld-done .ld-mark {
+  color: #7fd6b0;
+}
+.log-ok .ld-msg {
+  color: #b9d7c9;
+}
+.log-warn {
+  color: var(--amber);
+}
+
+.ld-prog {
+  display: inline-flex;
+  align-items: center;
+  gap: 1ch;
+  margin-left: auto;
+}
+
+.ld-prog-track {
+  width: 9ch;
+  height: 3px;
   border-radius: 2px;
+  background: rgb(127 214 176 / 0.16);
   overflow: hidden;
 }
 
-.ld-bar-fill {
+.ld-prog-fill {
   display: block;
   height: 100%;
   background: var(--amber);
-  box-shadow: 0 0 8px rgb(228 189 91 / 0.6);
-  transform: scaleX(0);
-  transform-origin: left center;
-}
-
-.ld-line {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  color: var(--muted);
-  font-size: var(--s-1);
-  font-variant-numeric: tabular-nums;
-}
-
-.ld-label {
-  animation: ld-label-in 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease-out);
 }
 
 .ld-pct {
+  min-width: 4ch;
+  text-align: right;
   color: var(--amber);
+  font-variant-numeric: tabular-nums;
+}
+
+.ld-done {
+  display: flex;
+  gap: 0.8ch;
+  margin-top: 0.35em;
+  opacity: 0;
+  transition: opacity 0.25s var(--ease-out);
+}
+
+.ld-done.on {
+  opacity: 1;
+  color: var(--paper);
   font-weight: 600;
 }
 
-@keyframes ld-label-in {
-  from {
+/* Reduced motion: the finished screen shows at once, with no typing or movement. */
+.still .ld-win,
+.still .ld-log li,
+.still .ld-done {
+  opacity: 1;
+}
+.still .ld-ln,
+.still .ld-cmd {
+  clip-path: none;
+}
+.still .ld-caret {
+  display: none;
+}
+
+@keyframes ld-blink {
+  50% {
     opacity: 0;
-    transform: translateY(4px);
   }
 }
 
@@ -848,9 +930,12 @@ section[id] {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ld-label {
-    animation: none;
+@media (max-width: 420px) {
+  .ld-path {
+    display: none;
+  }
+  .ld-prog-track {
+    width: 5ch;
   }
 }
 

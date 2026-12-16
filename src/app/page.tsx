@@ -1,5 +1,6 @@
 import Arm from '@/components/Arm'
 import Loader from '@/components/Loader'
+import CircuitBackground from '@/components/CircuitBackground'
 import PowerOn from '@/components/PowerOn'
 import {
   education,
@@ -24,6 +25,7 @@ function Ext({ href, children }: { href: string; children: React.ReactNode }) {
 export default function Home() {
   return (
     <>
+      <CircuitBackground />
       <Loader />
       <PowerOn />
       <a className="skip" href="#work">

@@ -2,22 +2,29 @@
 
 import { useEffect, useState } from 'react'
 
-// The loading screen from the first version of the site, redrawn in the new colours.
-// It runs once per visit for about two and a half seconds, and any click or key skips it.
-// The steps and the progress bar are pure CSS, so the server and the browser render the
-// same markup and the overlay still clears itself if scripts never run.
-
-const steps = [
-  { label: 'Initializing core systems...', detail: 'Setting up runtime environment' },
-  { label: 'Loading framework modules...', detail: 'React, Next.js, TypeScript' },
-  { label: 'Compiling components...', detail: 'Hero, Work, Experience, Contact' },
-  { label: 'Applying theme...', detail: 'Circuit green and gold' },
-  { label: 'Calibrating the arm...', detail: 'Shoulder and elbow zeroed' },
-  { label: 'Portfolio ready!', detail: "Welcome to MEEK's portfolio" },
-]
+// The loading screen from the first site, redesigned for this one: a board powers on.
+// Copper traces light up toward a chip with Rajeet's name, its status LEDs come on,
+// and the page takes over. About a second and a half, once per visit; any click or key
+// skips it, and it is off for reduced motion. All timing is CSS, so the server and the
+// browser render the same markup and the screen clears itself even if scripts never run.
 
 export const LOADER_DONE = 'portfolio:loader-done'
 const SEEN_KEY = 'portfolio-loader-seen'
+
+// Traces from the board edge to the chip's pins: [path, delay in seconds].
+const traces: [string, number][] = [
+  ['M 0 92 H 70 L 90 112 H 130', 0],
+  ['M 0 150 H 130', 0.08],
+  ['M 0 208 H 70 L 90 188 H 130', 0.16],
+  ['M 400 92 H 330 L 310 112 H 270', 0.04],
+  ['M 400 150 H 270', 0.12],
+  ['M 400 208 H 330 L 310 188 H 270', 0.2],
+  ['M 170 0 V 60 L 180 70 V 100', 0.1],
+  ['M 230 0 V 60 L 220 70 V 100', 0.18],
+  ['M 200 300 V 200', 0.22],
+]
+
+const pins = [112, 131, 150, 169, 188]
 
 export default function Loader() {
   const [gone, setGone] = useState(false)
@@ -37,7 +44,7 @@ export default function Loader() {
       finish()
       return
     }
-    const timer = window.setTimeout(finish, 2900)
+    const timer = window.setTimeout(finish, 1700)
     const skip = () => finish()
     window.addEventListener('keydown', skip, { once: true })
     window.addEventListener('pointerdown', skip, { once: true })
@@ -52,49 +59,35 @@ export default function Loader() {
 
   return (
     <div className="loader" aria-hidden="true">
-      <div className="loader-inner">
-        <div className="loader-logo">
-          {'MEEK'.split('').map((c, i) => (
-            <span key={i} style={{ animationDelay: `${0.15 + i * 0.08}s` }}>
-              {c}
-            </span>
-          ))}
-        </div>
-
-        <div className="term">
-          <div className="term-bar">
-            <span className="term-dots">
-              <i />
-              <i />
-              <i />
-            </span>
-            <span>portfolio.rajeet.in</span>
-          </div>
-          <div className="term-body">
-            <p>
-              <span className="prompt">rajeet@portfolio:~$</span> <span className="cmd">npm run dev</span>
-            </p>
-            <div className="term-steps">
-              {steps.map((s, i) => (
-                <div key={s.label} className="term-step" style={{ animationDelay: `${0.8 + i * 0.26}s` }}>
-                  <span className="term-label">
-                    <span className="term-arrow">▶</span> {s.label}
-                  </span>
-                  <span className="term-detail">{s.detail}</span>
-                </div>
-              ))}
-            </div>
-            <p>
-              <span className="prompt">rajeet@portfolio:~$</span> <span className="caret" />
-            </p>
-          </div>
-        </div>
-
-        <div className="loader-bar">
-          <span />
-        </div>
-        <p className="loader-skip">Press any key or tap to skip</p>
-      </div>
+      <svg className="board" viewBox="0 0 400 300">
+        {traces.map(([d, delay]) => (
+          <g key={d}>
+            <path d={d} className="board-trace" />
+            <path d={d} className="board-live" pathLength={1} style={{ animationDelay: `${delay}s` }} />
+          </g>
+        ))}
+        {pins.map((y) => (
+          <g key={y}>
+            <line x1={122} y1={y} x2={130} y2={y} className="board-pin" />
+            <line x1={270} y1={y} x2={278} y2={y} className="board-pin" />
+          </g>
+        ))}
+        <rect x={130} y={100} width={140} height={100} rx={8} className="chip" />
+        <circle cx={142} cy={112} r={3} className="chip-dot" />
+        <text x={200} y={146} className="chip-name">
+          Rajeet
+        </text>
+        <text x={200} y={174} className="chip-name">
+          Ash
+        </text>
+        {[0, 1, 2].map((i) => (
+          <circle key={i} cx={232 + i * 12} cy={186} r={3.2} className="led" style={{ animationDelay: `${0.85 + i * 0.1}s` }} />
+        ))}
+      </svg>
+      <p className="boot">
+        <span className="boot-a">Powering up</span>
+        <span className="boot-b">Ready</span>
+      </p>
     </div>
   )
 }

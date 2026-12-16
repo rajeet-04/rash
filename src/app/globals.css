@@ -658,220 +658,133 @@ section[id] {
   }
 }
 
-/* Loading screen, carried over from the first site: a terminal that boots the portfolio. */
+/* Loading screen: the board powers on, then hands over to the page. */
 .loader {
   position: fixed;
   inset: 0;
   z-index: 100;
   display: grid;
-  place-items: center;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
   padding: 1.5rem;
-  background:
-    linear-gradient(90deg, rgb(58 107 90 / 0.12) 1px, transparent 1px) 0 0 / 40px 40px,
-    linear-gradient(180deg, rgb(58 107 90 / 0.12) 1px, transparent 1px) 0 0 / 40px 40px,
-    var(--ink);
-  animation: loader-out 0.45s ease-in 2.45s forwards;
+  background: var(--ink);
+  animation: loader-out 0.3s ease-in 1.35s forwards;
 }
 
-.loader-inner {
-  width: min(26rem, 100%);
+.board {
+  width: min(28rem, 88vw);
+  height: auto;
+  overflow: visible;
+}
+
+.board-trace {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2;
+}
+
+.board-live {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  filter: drop-shadow(0 0 3px rgb(228 189 91 / 0.7));
+  animation: live 0.5s ease-out forwards;
+}
+
+.board-pin {
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+
+.chip {
+  fill: var(--ink-2);
+  stroke: var(--line);
+  stroke-width: 2;
+  animation: chip-on 0.3s ease-out 0.65s forwards;
+}
+
+.chip-dot {
+  fill: var(--line);
+}
+
+.chip-name {
+  fill: var(--paper);
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
+  text-anchor: middle;
+  opacity: 0;
+  animation: name-on 0.3s ease-out 0.7s forwards;
+}
+
+.led {
+  fill: var(--line);
+  animation: led-on 0.15s steps(1) forwards;
+}
+
+.boot {
+  display: grid;
+  color: var(--muted);
+  font-size: var(--s-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.boot span {
+  grid-area: 1 / 1;
   text-align: center;
 }
 
-.loader-logo {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  min-width: 6rem;
-  height: 6rem;
-  padding-inline: 1.1rem;
-  margin-bottom: 2rem;
-  border: 2px solid var(--line);
-  border-radius: 1.25rem;
-  background: var(--ink-2);
-  font-size: 1.6rem;
-  font-weight: 800;
-  font-stretch: 125%;
-  letter-spacing: 0.02em;
-  animation: logo-in 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+.boot-a {
+  animation: hide 0.01s linear 1.1s forwards;
 }
 
-.loader-logo span {
-  display: inline-block;
-  animation: char-in 0.3s ease-out both;
-}
-
-.term {
-  text-align: left;
-  border: 1px solid var(--line);
-  border-radius: 0.6rem;
-  overflow: hidden;
-  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: 0.85rem;
-  animation: fade-up 0.4s ease-out 0.35s both;
-}
-
-.term-bar {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.55rem 0.9rem;
-  background: var(--ink-2);
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.78rem;
-}
-
-.term-dots {
-  display: inline-flex;
-  gap: 0.35rem;
-}
-
-.term-dots i {
-  width: 0.65rem;
-  height: 0.65rem;
-  border-radius: 50%;
-  background: var(--line);
-}
-
-.term-dots i:first-child {
-  background: var(--amber);
-}
-
-.term-body {
-  padding: 0.9rem;
-  background: var(--ink);
-}
-
-.term-body p {
-  margin: 0;
-}
-
-.prompt {
-  color: var(--amber);
-}
-
-.cmd {
-  display: inline-block;
-  overflow: hidden;
-  white-space: nowrap;
-  vertical-align: bottom;
-  animation: type 0.4s steps(11) 0.5s both;
-}
-
-.term-steps {
-  display: grid;
-  min-height: 2.9rem;
-  margin: 0.6rem 0;
-}
-
-.term-step {
-  grid-area: 1 / 1;
-  display: grid;
+.boot-b {
   opacity: 0;
-  animation: step 0.26s linear forwards;
-}
-
-.term-step:last-child {
-  animation-name: step-last;
-}
-
-.term-arrow {
   color: var(--amber);
+  animation: show 0.01s linear 1.1s forwards;
 }
 
-.term-detail {
-  color: var(--muted);
-  font-size: 0.75rem;
-  padding-left: 1.4rem;
+@keyframes live {
+  to {
+    stroke-dashoffset: 0;
+  }
 }
-
-.caret {
-  display: inline-block;
-  width: 0.5rem;
-  height: 1em;
-  vertical-align: text-bottom;
-  background: var(--paper);
-  animation: blink 0.8s steps(1) infinite;
+@keyframes chip-on {
+  to {
+    stroke: var(--amber);
+    filter: drop-shadow(0 0 10px rgb(228 189 91 / 0.35));
+  }
 }
-
-.loader-bar {
-  height: 0.4rem;
-  margin-top: 1.5rem;
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  overflow: hidden;
+@keyframes name-on {
+  to {
+    opacity: 1;
+  }
 }
-
-.loader-bar span {
-  display: block;
-  height: 100%;
-  background: var(--amber);
-  transform-origin: left;
-  animation: fill 1.6s cubic-bezier(0.4, 0, 0.2, 1) 0.8s both;
+@keyframes led-on {
+  to {
+    fill: var(--amber);
+  }
 }
-
-.loader-skip {
-  margin-top: 1rem;
-  color: var(--muted);
-  font-size: var(--s-1);
+@keyframes hide {
+  to {
+    opacity: 0;
+  }
 }
-
+@keyframes show {
+  to {
+    opacity: 1;
+  }
+}
 @keyframes loader-out {
   to {
     opacity: 0;
     visibility: hidden;
-  }
-}
-@keyframes logo-in {
-  from {
-    opacity: 0;
-    transform: scale(0.4) rotate(-90deg);
-  }
-}
-@keyframes char-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.6rem);
-  }
-}
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(0.75rem);
-  }
-}
-@keyframes type {
-  from {
-    max-width: 0;
-  }
-  to {
-    max-width: 11ch;
-  }
-}
-@keyframes step {
-  0%,
-  99.9% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes step-last {
-  0%,
-  100% {
-    opacity: 1;
-  }
-}
-@keyframes fill {
-  from {
-    transform: scaleX(0);
-  }
-}
-@keyframes blink {
-  50% {
-    opacity: 0;
   }
 }
 
@@ -1017,4 +930,14 @@ section[id] {
   .btn::after {
     display: none;
   }
+}
+
+/* Circuit background (AnimatedWebs), a fixed layer behind the page. */
+.circuit-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
 }

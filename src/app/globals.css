@@ -121,13 +121,21 @@ a:hover {
   padding-inline: var(--gutter);
 }
 
-/* Header */
+/* Header: stays at the top while you scroll. */
 .top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+.top-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding-block: 1.5rem;
+  padding-block: 0.5rem;
 }
 
 .mark {
@@ -272,6 +280,15 @@ a:hover {
   fill: var(--amber);
 }
 
+/* The gripper closes for a moment when you click or tap. */
+.arm-hand {
+  transition: transform 0.18s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.arm-hand.closed {
+  transform: scaleY(0.5);
+}
+
 .arm-aim line {
   stroke: var(--amber);
   stroke-width: 1.5;
@@ -289,6 +306,10 @@ a:hover {
 }
 
 /* Sections */
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
 .section {
   padding-block: clamp(3.5rem, 8vw, 6.5rem);
   border-top: 1px solid var(--line);
@@ -314,8 +335,15 @@ a:hover {
   gap: 1.5rem 3rem;
 }
 
+.feat-head {
+  /* The title scales to its own column, so a long name never runs into the description. */
+  container-type: inline-size;
+  min-width: 0;
+}
+
 .feat h3 {
-  font-size: clamp(2.75rem, 6vw, 4.75rem);
+  font-size: clamp(2rem, 13cqi, 4.75rem);
+  overflow-wrap: anywhere;
   font-stretch: 115%;
   font-weight: 800;
   letter-spacing: -0.03em;
@@ -627,5 +655,366 @@ a:hover {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* Loading screen, carried over from the first site: a terminal that boots the portfolio. */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background:
+    linear-gradient(90deg, rgb(58 107 90 / 0.12) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(180deg, rgb(58 107 90 / 0.12) 1px, transparent 1px) 0 0 / 40px 40px,
+    var(--ink);
+  animation: loader-out 0.45s ease-in 2.45s forwards;
+}
+
+.loader-inner {
+  width: min(26rem, 100%);
+  text-align: center;
+}
+
+.loader-logo {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 6rem;
+  height: 6rem;
+  padding-inline: 1.1rem;
+  margin-bottom: 2rem;
+  border: 2px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--ink-2);
+  font-size: 1.6rem;
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: 0.02em;
+  animation: logo-in 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+.loader-logo span {
+  display: inline-block;
+  animation: char-in 0.3s ease-out both;
+}
+
+.term {
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  overflow: hidden;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  animation: fade-up 0.4s ease-out 0.35s both;
+}
+
+.term-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.9rem;
+  background: var(--ink-2);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.term-dots {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.term-dots i {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.term-dots i:first-child {
+  background: var(--amber);
+}
+
+.term-body {
+  padding: 0.9rem;
+  background: var(--ink);
+}
+
+.term-body p {
+  margin: 0;
+}
+
+.prompt {
+  color: var(--amber);
+}
+
+.cmd {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+  animation: type 0.4s steps(11) 0.5s both;
+}
+
+.term-steps {
+  display: grid;
+  min-height: 2.9rem;
+  margin: 0.6rem 0;
+}
+
+.term-step {
+  grid-area: 1 / 1;
+  display: grid;
+  opacity: 0;
+  animation: step 0.26s linear forwards;
+}
+
+.term-step:last-child {
+  animation-name: step-last;
+}
+
+.term-arrow {
+  color: var(--amber);
+}
+
+.term-detail {
+  color: var(--muted);
+  font-size: 0.75rem;
+  padding-left: 1.4rem;
+}
+
+.caret {
+  display: inline-block;
+  width: 0.5rem;
+  height: 1em;
+  vertical-align: text-bottom;
+  background: var(--paper);
+  animation: blink 0.8s steps(1) infinite;
+}
+
+.loader-bar {
+  height: 0.4rem;
+  margin-top: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.loader-bar span {
+  display: block;
+  height: 100%;
+  background: var(--amber);
+  transform-origin: left;
+  animation: fill 1.6s cubic-bezier(0.4, 0, 0.2, 1) 0.8s both;
+}
+
+.loader-skip {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: var(--s-1);
+}
+
+@keyframes loader-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes logo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4) rotate(-90deg);
+  }
+}
+@keyframes char-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+@keyframes type {
+  from {
+    max-width: 0;
+  }
+  to {
+    max-width: 11ch;
+  }
+}
+@keyframes step {
+  0%,
+  99.9% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes step-last {
+  0%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader {
+    display: none;
+  }
+}
+
+/* ---------- Small circuit motions ---------- */
+
+/* Section headings power on: a status LED lights and the title comes up to full brightness. */
+.section > h2,
+.split h2,
+.about h2 {
+  position: relative;
+}
+
+.section > h2::before,
+.split > div > h2::before,
+.about h2::before {
+  content: '';
+  display: inline-block;
+  width: 0.32em;
+  height: 0.32em;
+  margin-right: 0.35em;
+  vertical-align: 0.22em;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 10px var(--amber), 0 0 22px rgb(228 189 91 / 0.45);
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+.power [data-power]:not(.on) h2 {
+  color: var(--line);
+}
+
+.power [data-power]:not(.on) h2::before {
+  background: var(--line);
+  box-shadow: none;
+}
+
+.power [data-power] h2 {
+  transition: color 0.6s ease 0.15s;
+}
+
+.power [data-power].on h2::before {
+  animation: led 0.5s steps(2) 2;
+}
+
+@keyframes led {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Timeline joints light one after another, like current reaching each pad. */
+.power [data-power]:not(.on) .timeline > li::before {
+  border-color: var(--line);
+  background: var(--ink);
+}
+
+.power [data-power]:not(.on) .timeline::before {
+  transform: scaleY(0);
+}
+
+.timeline::before {
+  transform-origin: top;
+  transition: transform 0.9s ease-out;
+}
+
+.timeline > li::before {
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.timeline > li:nth-child(1)::before {
+  transition-delay: 0.1s;
+}
+.timeline > li:nth-child(2)::before {
+  transition-delay: 0.45s;
+}
+.timeline > li:nth-child(3)::before {
+  transition-delay: 0.8s;
+}
+
+/* Nav links: a gold trace draws under the link. */
+.top nav a {
+  background: linear-gradient(var(--amber), var(--amber)) 0 calc(100% - 0.55rem) / 0 2px no-repeat;
+  transition: background-size 0.3s ease, color 0.2s ease;
+}
+
+.top nav a:hover,
+.top nav a:focus-visible {
+  background-size: 100% 2px;
+}
+
+/* The main button carries a pulse of light across it on hover. */
+.btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.3s ease;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+
+.btn:hover {
+  box-shadow: 0 0 0 4px rgb(228 189 91 / 0.18), 0 0 28px rgb(228 189 91 / 0.3);
+}
+
+.btn:hover::after {
+  transform: translateX(120%);
+  transition: transform 0.6s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Fact bullets are gold pads: they glow when the card is hovered. */
+.facts li::before {
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feat:hover .facts li::before {
+  background: var(--amber);
+  box-shadow: 0 0 8px rgb(228 189 91 / 0.6);
+}
+
+.feat:hover .facts li:nth-child(2)::before {
+  transition-delay: 0.08s;
+}
+.feat:hover .facts li:nth-child(3)::before {
+  transition-delay: 0.16s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn::after {
+    display: none;
   }
 }

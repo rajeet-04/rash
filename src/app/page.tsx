@@ -1,4 +1,6 @@
 import Arm from '@/components/Arm'
+import Loader from '@/components/Loader'
+import PowerOn from '@/components/PowerOn'
 import {
   education,
   experience,
@@ -22,11 +24,14 @@ function Ext({ href, children }: { href: string; children: React.ReactNode }) {
 export default function Home() {
   return (
     <>
+      <Loader />
+      <PowerOn />
       <a className="skip" href="#work">
         Skip to work
       </a>
 
-      <header className="top wrap">
+      <header className="top">
+        <div className="top-bar wrap">
         <a href="#" className="mark" aria-label="Rajeet Ash, back to top">
           RA
         </a>
@@ -37,6 +42,7 @@ export default function Home() {
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
         </nav>
+        </div>
       </header>
 
       <main>
@@ -67,7 +73,7 @@ export default function Home() {
           <Arm />
         </section>
 
-        <section id="work" className="wrap section" aria-labelledby="work-h">
+        <section id="work" data-power className="wrap section" aria-labelledby="work-h">
           <h2 id="work-h">Selected work</h2>
           <div className="featured">
             {featured.map((p) => (
@@ -112,7 +118,7 @@ export default function Home() {
           </p>
         </section>
 
-        <section id="experience" className="wrap section" aria-labelledby="exp-h">
+        <section id="experience" data-power className="wrap section" aria-labelledby="exp-h">
           <h2 id="exp-h">Experience</h2>
           <ol className="timeline">
             {experience.map((r) => (
@@ -135,7 +141,7 @@ export default function Home() {
           </ol>
         </section>
 
-        <section id="research" className="wrap section split" aria-labelledby="res-h">
+        <section id="research" data-power className="wrap section split" aria-labelledby="res-h">
           <div>
             <h2 id="res-h">Research</h2>
             <article className="paper">
@@ -157,7 +163,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="about" className="wrap section about" aria-labelledby="about-h">
+        <section id="about" data-power className="wrap section about" aria-labelledby="about-h">
           <div className="photo">
             {person.photo ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -185,7 +191,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="contact" className="wrap section contact" aria-labelledby="contact-h">
+        <section id="contact" data-power className="wrap section contact" aria-labelledby="contact-h">
           <h2 id="contact-h">Get in touch</h2>
           <p>Email is the quickest way to reach me.</p>
           <a className="email" href={`mailto:${person.email}`}>

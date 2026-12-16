@@ -941,3 +941,262 @@ section[id] {
   height: 100vh;
   pointer-events: none;
 }
+
+/* Glass panels: frosted boards over the circuit background. A soft light follows the pointer,
+   the panel leans slightly toward it, and a gold signal runs once around the edge on hover. */
+@property --trace {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+[data-glass] {
+  position: relative;
+  isolation: isolate;
+  background: rgb(20 58 47 / 0.42);
+  -webkit-backdrop-filter: blur(10px) saturate(1.15);
+  backdrop-filter: blur(10px) saturate(1.15);
+  border: 1px solid rgb(127 214 176 / 0.16);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgb(241 239 230 / 0.06);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease;
+}
+
+.feat[data-glass] {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.more li[data-glass] {
+  padding: 1.25rem 1.4rem 1.35rem;
+  border-radius: 10px;
+}
+
+.paper[data-glass] {
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+[data-glass]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    28rem circle at var(--mx, 50%) var(--my, 0%),
+    rgb(127 214 176 / 0.11),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+[data-glass].lit::before {
+  opacity: 1;
+}
+
+/* The lean only applies while the pointer is on the panel, so resting text stays crisp. */
+[data-glass].lit {
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+
+[data-glass]::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--trace),
+    transparent 0deg 300deg,
+    rgb(228 189 91 / 0.2) 320deg,
+    var(--amber) 356deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+[data-glass]:hover {
+  border-color: rgb(127 214 176 / 0.28);
+}
+
+[data-glass]:hover::after {
+  animation: glass-trace 1.1s cubic-bezier(0.45, 0, 0.25, 1) forwards;
+}
+
+@keyframes glass-trace {
+  0% {
+    --trace: 0deg;
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    --trace: 360deg;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-glass],
+  [data-glass].lit {
+    transform: none;
+    transition: border-color 0.3s ease;
+  }
+  [data-glass]:hover::after {
+    animation: none;
+  }
+}
+
+/* Custom cursor: a gold probe dot and a trailing ring that locks onto links as a reticle.
+   Only shown once the script confirms a mouse or pen; touch keeps the normal behaviour. */
+.cursor {
+  display: none;
+}
+
+html.has-cursor .cursor {
+  display: block;
+}
+
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+.cur-dot,
+.cur-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  will-change: transform;
+}
+
+html.cursor-on .cur-dot,
+html.cursor-on .cur-ring {
+  opacity: 1;
+}
+
+.cur-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 8px rgb(228 189 91 / 0.7);
+}
+
+.cur-ring {
+  width: 0;
+  height: 0;
+}
+
+.cur-box {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--w, 30px);
+  height: var(--h, 30px);
+  transform: translate(-50%, -50%);
+  border: 1.5px solid rgb(241 239 230 / 0.55);
+  border-radius: 50%;
+  transition:
+    width 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+    height 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-radius 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.cur-box.locked {
+  border-radius: 3px;
+  border-color: rgb(228 189 91 / 0.18);
+}
+
+.cur-box .c {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 0 solid var(--amber);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.cur-box .tl {
+  top: -2px;
+  left: -2px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+.cur-box .tr {
+  top: -2px;
+  right: -2px;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+.cur-box .bl {
+  bottom: -2px;
+  left: -2px;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+.cur-box .br {
+  bottom: -2px;
+  right: -2px;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+.cur-box.locked .c {
+  opacity: 1;
+}
+
+.cur-read {
+  position: absolute;
+  left: -2px;
+  top: calc(100% + 6px);
+  font: 500 10px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.04em;
+  color: var(--amber);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.cur-box.locked .cur-read {
+  opacity: 0.85;
+}
+
+.cur-box.press {
+  animation: cur-press 0.38s ease-out;
+}
+
+@keyframes cur-press {
+  0% {
+    scale: 1;
+    box-shadow: 0 0 0 0 rgb(228 189 91 / 0.55);
+  }
+  35% {
+    scale: 0.8;
+  }
+  100% {
+    scale: 1;
+    box-shadow: 0 0 0 12px rgb(228 189 91 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cur-box {
+    transition: none;
+  }
+  .cur-box.press {
+    animation: none;
+  }
+}

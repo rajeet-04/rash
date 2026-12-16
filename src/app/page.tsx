@@ -2,6 +2,8 @@ import Arm from '@/components/Arm'
 import Loader from '@/components/Loader'
 import CircuitBackground from '@/components/CircuitBackground'
 import PowerOn from '@/components/PowerOn'
+import Cursor from '@/components/Cursor'
+import Glass from '@/components/Glass'
 import {
   education,
   experience,
@@ -28,6 +30,8 @@ export default function Home() {
       <CircuitBackground />
       <Loader />
       <PowerOn />
+      <Glass />
+      <Cursor />
       <a className="skip" href="#work">
         Skip to work
       </a>
@@ -79,7 +83,7 @@ export default function Home() {
           <h2 id="work-h">Selected work</h2>
           <div className="featured">
             {featured.map((p) => (
-              <article key={p.name} className="feat">
+              <article key={p.name} className="feat" data-glass>
                 <div className="feat-head">
                   <h3>{p.name}</h3>
                   <p className="kind">{p.kind}</p>
@@ -108,7 +112,7 @@ export default function Home() {
           <h3 className="sub">More projects</h3>
           <ul className="more">
             {moreProjects.map((p) => (
-              <li key={p.name}>
+              <li key={p.name} data-glass>
                 <Ext href={p.href}>{p.name}</Ext>
                 <p>{p.what}</p>
                 <p className="stack">{p.stack}</p>
@@ -146,7 +150,7 @@ export default function Home() {
         <section id="research" data-power className="wrap section split" aria-labelledby="res-h">
           <div>
             <h2 id="res-h">Research</h2>
-            <article className="paper">
+            <article className="paper" data-glass>
               <h3>
                 <Ext href={research.href}>{research.title}</Ext>
               </h3>

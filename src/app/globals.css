@@ -22,9 +22,11 @@
   --muted: #a9c2b6;
   --amber: #e4bd5b;
   --amber-ink: #1b1604;
+  --edge: rgb(127 214 176 / 0.16);
+  --radius: 14px;
 
-  --display: 'Archivo Variable', 'Archivo Fallback', sans-serif;
-  --body: 'Archivo Variable', 'Archivo Fallback', system-ui, sans-serif;
+  --display: var(--font-archivo), 'Archivo Fallback', sans-serif;
+  --body: var(--font-archivo), 'Archivo Fallback', system-ui, sans-serif;
 
   /* Type scale on a 1.25 ratio from an 18px body. */
   --s-1: 0.889rem;
@@ -187,6 +189,21 @@ a:hover {
   padding-block: clamp(2rem, 6vw, 5rem) clamp(3rem, 8vw, 6rem);
 }
 
+.vp {
+  display: block;
+  position: relative;
+}
+
+.vp-line {
+  display: block;
+  width: max-content;
+  white-space: nowrap;
+}
+
+.vp-line > span {
+  display: inline-block;
+}
+
 .hero h1 {
   font-size: clamp(4rem, 19vw, 8.5rem);
   font-stretch: 125%;
@@ -229,10 +246,6 @@ a:hover {
   border-radius: 999px;
 }
 
-.btn:hover {
-  color: var(--amber-ink);
-  background: #efd086;
-}
 
 /* Arm */
 .arm {
@@ -341,19 +354,71 @@ section[id] {
   margin-bottom: 2.5rem;
 }
 
-/* Featured projects: name on the left at display size, the substance on the right. */
-.featured {
-  display: grid;
-  gap: clamp(3rem, 6vw, 4.5rem);
+/* Featured projects: solid boards that stack as you scroll (ScrollStack). Name on the left at
+   display size with the tools at its foot, the substance on the right. */
+.stack-cards {
+  --step: 0.875rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.stack-slot > .feat {
+  position: relative;
+  height: 100%;
+  transform-origin: 50% 0;
 }
 
 .feat {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template: 'head body' auto 'tools body' 1fr / minmax(0, 5fr) minmax(0, 7fr);
   gap: 1.5rem 3rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background: var(--ink-2);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+}
+
+.feat > .stack {
+  grid-area: tools;
+  align-self: end;
+  max-width: 17.5rem;
+}
+
+/* Pinning needs room for a whole card under the header, so it is off on small or short screens. */
+@media (min-width: 861px) and (min-height: 660px) and (prefers-reduced-motion: no-preference) {
+  .stack-cards {
+    gap: 0;
+  }
+  .stack-slot {
+    position: sticky;
+    top: calc(5.5rem + var(--i) * var(--step));
+    min-height: 27rem;
+    display: grid;
+    margin-top: 1.5rem;
+    /* Keeps the stepped edges in place while the finished stack scrolls away. */
+    margin-bottom: calc((var(--n) - 1 - var(--i)) * var(--step));
+  }
+  .stack-slot:first-child {
+    margin-top: 0;
+  }
+  .stack-slot > .feat {
+    transform: scale(var(--s, 1));
+    box-shadow: 0 -16px 32px -16px rgb(6 22 17 / 0.55);
+  }
+  .stack-slot > .feat::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: var(--ink);
+    opacity: var(--dim, 0);
+    pointer-events: none;
+  }
 }
 
 .feat-head {
+  grid-area: head;
   /* The title scales to its own column, so a long name never runs into the description. */
   container-type: inline-size;
   min-width: 0;
@@ -374,6 +439,7 @@ section[id] {
 }
 
 .feat-body {
+  grid-area: body;
   max-width: var(--measure);
 }
 
@@ -404,6 +470,30 @@ section[id] {
   border-radius: 50%;
 }
 
+/* Results shown large, because the number is the point. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+  margin-block: 2rem 1.75rem;
+}
+
+.stats li {
+  line-height: 1.4;
+}
+
+.stat-n {
+  display: block;
+  font-family: var(--display);
+  font-size: var(--s4);
+  font-weight: 700;
+  font-stretch: 110%;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 0.5rem;
+}
+
 .stack {
   color: var(--muted);
   font-size: var(--s-1);
@@ -422,10 +512,32 @@ section[id] {
   margin: clamp(4rem, 8vw, 6rem) 0 1.75rem;
 }
 
+/* Rows of three, two and three, so eight projects fill the grid with no hole at the end. */
 .more {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-  gap: 2rem 3rem;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.more > li {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.more > li:nth-child(4) {
+  grid-column: span 7;
+}
+
+.more > li:nth-child(5) {
+  grid-column: span 5;
+}
+
+/* The tools sit on one line along the bottom of a row, whatever the text above them. */
+.more .stack {
+  margin-top: auto;
+  padding-top: 0.75rem;
 }
 
 .more li > a {
@@ -552,8 +664,7 @@ section[id] {
   align-items: start;
 }
 
-.photo img,
-.photo-slot {
+.photo > img {
   display: block;
   width: 100%;
   height: auto;
@@ -562,15 +673,21 @@ section[id] {
   object-fit: cover;
 }
 
-.photo-slot {
-  display: grid;
-  place-items: center;
-  border: 2px dashed var(--line);
+/* The logo is light on charcoal; screening it over the board colour drops the charcoal out. */
+.photo-mark {
+  isolation: isolate;
+  overflow: hidden;
   background: var(--ink-2);
-  font-family: var(--display);
-  font-size: var(--s4);
-  font-weight: 800;
-  color: var(--muted);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+}
+
+.photo-mark img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: brightness(0.78) contrast(1.6);
+  mix-blend-mode: screen;
 }
 
 .lede {
@@ -648,10 +765,21 @@ section[id] {
     margin-inline: auto;
   }
 
-  .feat,
+  .feat {
+    grid-template: 'head' auto 'body' auto 'tools' auto / minmax(0, 1fr);
+  }
+
+  .feat > .stack {
+    max-width: none;
+  }
+
   .split,
   .about {
     grid-template-columns: 1fr;
+  }
+
+  .more > li:nth-child(n) {
+    grid-column: span 6;
   }
 
   .about .photo {
@@ -665,8 +793,30 @@ section[id] {
 }
 
 @media (max-width: 560px) {
+  .more > li:nth-child(n) {
+    grid-column: 1 / -1;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
   .top nav {
     gap: 0.25rem 1rem;
+  }
+}
+
+/* On phones the five links need the whole row, so the monogram gives up its space. */
+@media (max-width: 430px) {
+  .mark {
+    display: none;
+  }
+
+  .top nav {
+    width: 100%;
+    justify-content: space-between;
+    column-gap: 0.5rem;
+    font-size: 0.875rem;
   }
 }
 
@@ -692,6 +842,11 @@ section[id] {
     var(--ink);
   /* Safety net if scripts never run: the screen clears itself. Loader.tsx turns this off. */
   animation: loader-fallback 0.4s linear 6.5s forwards;
+}
+
+/* Already played in this session: hidden from the first paint. */
+html[data-intro-seen] .loader {
+  display: none;
 }
 
 .ld-win {
@@ -941,49 +1096,13 @@ section[id] {
 
 /* ---------- Small circuit motions ---------- */
 
-/* Section headings power on: a status LED lights and the title comes up to full brightness. */
-.section > h2,
-.split h2,
-.about h2 {
-  position: relative;
-}
-
-.section > h2::before,
-.split > div > h2::before,
-.about h2::before {
-  content: '';
-  display: inline-block;
-  width: 0.32em;
-  height: 0.32em;
-  margin-right: 0.35em;
-  vertical-align: 0.22em;
-  border-radius: 50%;
-  background: var(--amber);
-  box-shadow: 0 0 10px var(--amber), 0 0 22px rgb(228 189 91 / 0.45);
-  transition: background 0.4s ease, box-shadow 0.4s ease;
-}
-
+/* Section headings power on: the title comes up to full brightness as it scrolls into view. */
 .power [data-power]:not(.on) h2 {
   color: var(--line);
 }
 
-.power [data-power]:not(.on) h2::before {
-  background: var(--line);
-  box-shadow: none;
-}
-
 .power [data-power] h2 {
   transition: color 0.6s ease 0.15s;
-}
-
-.power [data-power].on h2::before {
-  animation: led 0.5s steps(2) 2;
-}
-
-@keyframes led {
-  50% {
-    opacity: 0.35;
-  }
 }
 
 /* Timeline joints light one after another, like current reaching each pad. */
@@ -1044,57 +1163,21 @@ section[id] {
   }
 }
 
-/* The main button carries a pulse of light across it on hover. */
+/* The main button lightens on hover and gives a little when pressed. */
 .btn {
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.16s var(--ease-out), box-shadow 0.3s ease;
-}
-
-.btn::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%);
-  transform: translateX(-120%);
+  transition: transform 0.16s var(--ease-out), background-color 0.16s ease;
 }
 
 .btn:hover {
-  box-shadow: 0 0 0 4px rgb(228 189 91 / 0.18), 0 0 28px rgb(228 189 91 / 0.3);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .btn:hover::after {
-    transform: translateX(120%);
-    transition: transform 0.5s var(--ease-in-out);
-  }
+  color: var(--amber-ink);
+  background: #efd086;
 }
 
 .btn:active {
   transform: scale(0.97);
 }
 
-/* Fact bullets are gold pads: they glow when the card is hovered. */
-.facts li::before {
-  transition: background 0.3s ease, box-shadow 0.3s ease;
-}
-
-.feat:hover .facts li::before {
-  background: var(--amber);
-  box-shadow: 0 0 8px rgb(228 189 91 / 0.6);
-}
-
-.feat:hover .facts li:nth-child(2)::before {
-  transition-delay: 0.06s;
-}
-.feat:hover .facts li:nth-child(3)::before {
-  transition-delay: 0.1s;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .btn::after {
-    display: none;
-  }
   .btn:active {
     transform: none;
   }
@@ -1113,117 +1196,44 @@ section[id] {
   pointer-events: none;
 }
 
-/* Glass panels: frosted boards over the circuit background. A soft light follows the pointer,
-   the panel leans slightly toward it, and a gold signal runs once around the edge on hover. */
-@property --trace {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
-}
-
-[data-glass] {
+/* Spotlight cards: a soft light under the pointer, and an edge that catches it from nearby.
+   SpotlightCard.tsx sets the position (--x, --y) and how close the pointer is (--near). */
+.spot {
   position: relative;
   isolation: isolate;
-  background: rgb(20 58 47 / 0.42);
-  -webkit-backdrop-filter: blur(10px) saturate(1.15);
-  backdrop-filter: blur(10px) saturate(1.15);
-  border: 1px solid rgb(127 214 176 / 0.16);
-  border-radius: 14px;
-  box-shadow: inset 0 1px 0 rgb(241 239 230 / 0.06);
-  transition: transform 0.3s var(--ease-out), border-color 0.3s ease;
+  overflow: hidden;
+  padding: 1.5rem;
+  background: var(--ink-2);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  border-radius: var(--radius);
 }
 
-.feat[data-glass] {
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-}
-
-.more li[data-glass] {
-  padding: 1.25rem 1.4rem 1.35rem;
-  border-radius: 10px;
-}
-
-.paper[data-glass] {
-  padding: clamp(1.25rem, 2.5vw, 1.75rem);
-}
-
-[data-glass]::before {
-  content: '';
+.spot-light {
   position: absolute;
-  inset: 0;
+  left: -16rem;
+  top: -16rem;
   z-index: -1;
-  border-radius: inherit;
-  background: radial-gradient(
-    28rem circle at var(--mx, 50%) var(--my, 0%),
-    rgb(127 214 176 / 0.11),
-    transparent 60%
-  );
-  opacity: 0;
-  transition: opacity 0.35s ease;
+  width: 32rem;
+  height: 32rem;
+  background: radial-gradient(closest-side, rgb(127 214 176 / 0.13), transparent);
+  transform: translate3d(var(--x, 0), var(--y, 0), 0);
+  opacity: var(--near, 0);
+  transition: opacity 0.2s ease;
   pointer-events: none;
 }
 
-[data-glass].lit::before {
-  opacity: 1;
-}
-
-/* The lean only applies while the pointer is on the panel, so resting text stays crisp. */
-[data-glass].lit {
-  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-}
-
-[data-glass]::after {
-  content: '';
+.spot-edge {
   position: absolute;
-  inset: -1px;
+  inset: 0;
+  padding: 1px;
   border-radius: inherit;
-  padding: 1.5px;
-  background: conic-gradient(
-    from var(--trace),
-    transparent 0deg 300deg,
-    rgb(228 189 91 / 0.2) 320deg,
-    var(--amber) 356deg,
-    transparent 360deg
-  );
+  background: radial-gradient(14rem circle at var(--x, 0) var(--y, 0), var(--amber), transparent);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  opacity: 0;
+  opacity: calc(var(--near, 0) * 0.8);
+  transition: opacity 0.2s ease;
   pointer-events: none;
-}
-
-[data-glass]:hover {
-  border-color: rgb(127 214 176 / 0.28);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  [data-glass]:hover::after {
-    animation: glass-trace 0.8s var(--ease-in-out) forwards;
-  }
-}
-
-@keyframes glass-trace {
-  0% {
-    --trace: 0deg;
-    opacity: 1;
-  }
-  85% {
-    opacity: 1;
-  }
-  100% {
-    --trace: 360deg;
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-glass],
-  [data-glass].lit {
-    transform: none;
-    transition: border-color 0.3s ease;
-  }
-  [data-glass]:hover::after {
-    animation: none !important;
-  }
 }
 
 /* Custom cursor: a gold probe dot and a trailing ring that locks onto links as a reticle.

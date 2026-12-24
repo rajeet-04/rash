@@ -24,7 +24,9 @@ export type Featured = {
   name: string
   kind: string
   summary: string
-  facts: string[]
+  facts?: string[]
+  /** Results worth showing large, as "value of total". */
+  stats?: { value: number; of: number; label: string }[]
   stack: string[]
   links: { label: string; href: string }[]
 }
@@ -61,9 +63,9 @@ export const featured: Featured[] = [
     kind: 'Security gateway for AI agent tool calls',
     summary:
       'Sits between an AI agent and its tools and checks every tool call the agent tries to make, before it runs.',
-    facts: [
-      'Blocked 16 of 16 attacks in its benchmark',
-      'Completed 8 of 8 safe tasks with no false positives',
+    stats: [
+      { value: 16, of: 16, label: 'attacks blocked in its benchmark' },
+      { value: 8, of: 8, label: 'safe tasks completed, with no false positives' },
     ],
     stack: ['Python'],
     links: [

@@ -2,12 +2,14 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { animate, stagger } from 'motion'
-import NumberFlow from '@number-flow/react'
+import CountUp from './reactbits/CountUp'
 
 // The entry sequence, told as code: an editor types out a small module describing Rajeet, a
 // terminal builds it (his real projects compile one by one, a warning gets fixed), and the
 // output renders the page: the name string in the code moves up and becomes the hero title.
-// It always runs for at least MIN_MS and waits for the page (fonts and assets) to be ready,
+// It plays once per browser session: a small script in layout.tsx marks later loads before the
+// first paint, so CSS hides this screen and nothing here runs.
+// When it plays, it runs for at least MIN_MS and waits for the page (fonts and assets) to be ready,
 // so a fast connection doesn't cut it short. Any click or key skips to the handoff.
 // With reduced motion everything shows at once and the screen fades.
 
@@ -16,6 +18,9 @@ export const LOADER_DONE = 'portfolio:loader-done'
 // Set once the loader has finished, so anything that mounts later can check it instead of
 // waiting for an event that already fired.
 export const loaderState = { done: false }
+
+// Also read by the inline script in layout.tsx.
+const SEEN_KEY = 'portfolio:intro-seen'
 
 const MIN_MS = 3200
 const MAX_WAIT_MS = 6500
@@ -70,6 +75,12 @@ export default function Loader() {
   useEffect(() => {
     const el = root.current
     if (!el) return
+    if (document.documentElement.hasAttribute('data-intro-seen')) {
+      loaderState.done = true
+      window.dispatchEvent(new Event(LOADER_DONE))
+      setGone(true)
+      return
+    }
     // Scripts are running, so the CSS safety net that hides the screen on its own isn't needed.
     el.style.animation = 'none'
 
@@ -93,6 +104,11 @@ export default function Loader() {
     const finish = () => {
       if (cancelled) return
       loaderState.done = true
+      try {
+        sessionStorage.setItem(SEEN_KEY, '1')
+      } catch {
+        // Storage can be blocked; the intro then simply plays again next time.
+      }
       window.dispatchEvent(new Event(LOADER_DONE))
     }
 
@@ -330,7 +346,7 @@ export default function Loader() {
                       <span className="ld-prog-track">
                         <span className="ld-prog-fill" style={{ transform: `scaleX(${pct / 100})` }} />
                       </span>
-                      <NumberFlow className="ld-pct" value={pct} suffix="%" />
+                      <CountUp className="ld-pct" to={pct} suffix="%" duration={0.4} trigger="load" />
                     </span>
                   )}
                 </li>

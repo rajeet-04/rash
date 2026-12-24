@@ -3,7 +3,10 @@ import Loader from '@/components/Loader'
 import CircuitBackground from '@/components/CircuitBackground'
 import PowerOn from '@/components/PowerOn'
 import Cursor from '@/components/Cursor'
-import Glass from '@/components/Glass'
+import VariableProximity from '@/components/reactbits/VariableProximity'
+import ScrollStack from '@/components/reactbits/ScrollStack'
+import SpotlightCard from '@/components/reactbits/SpotlightCard'
+import CountUp from '@/components/reactbits/CountUp'
 import {
   education,
   experience,
@@ -30,7 +33,6 @@ export default function Home() {
       <CircuitBackground />
       <Loader />
       <PowerOn />
-      <Glass />
       <Cursor />
       <a className="skip" href="#work">
         Skip to work
@@ -55,9 +57,11 @@ export default function Home() {
         <section className="hero wrap" aria-labelledby="name">
           <div className="hero-text">
             <h1 id="name" data-enter="28">
-              Rajeet
-              <br />
-              Ash
+              <VariableProximity
+                lines={person.name.split(' ')}
+                from={{ wght: 800, wdth: 125 }}
+                to={{ wght: 900, wdth: 70 }}
+              />
             </h1>
             <p className="headline" data-enter="14">
               {/* One part per line, so the wrap is the same with or without the web font. */}
@@ -81,21 +85,34 @@ export default function Home() {
 
         <section id="work" data-power className="wrap section" aria-labelledby="work-h">
           <h2 id="work-h">Selected work</h2>
-          <div className="featured">
+          <ScrollStack>
             {featured.map((p) => (
-              <article key={p.name} className="feat" data-glass>
+              <article key={p.name} className="feat">
                 <div className="feat-head">
                   <h3>{p.name}</h3>
                   <p className="kind">{p.kind}</p>
                 </div>
                 <div className="feat-body">
                   <p className="summary">{p.summary}</p>
-                  <ul className="facts">
-                    {p.facts.map((f) => (
-                      <li key={f}>{f}</li>
-                    ))}
-                  </ul>
-                  <p className="stack">Built with {p.stack.join(', ')}</p>
+                  {p.facts && (
+                    <ul className="facts">
+                      {p.facts.map((f) => (
+                        <li key={f}>{f}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {p.stats && (
+                    <ul className="stats">
+                      {p.stats.map((s) => (
+                        <li key={s.label}>
+                          <span className="stat-n">
+                            <CountUp to={s.value} /> of {s.of}
+                          </span>{' '}
+                          {s.label}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   <p className="feat-links">
                     {p.links.map((l) => (
                       <Ext key={l.href} href={l.href}>
@@ -105,18 +122,19 @@ export default function Home() {
                     ))}
                   </p>
                 </div>
+                <p className="stack">Built with {p.stack.join(', ')}</p>
               </article>
             ))}
-          </div>
+          </ScrollStack>
 
           <h3 className="sub">More projects</h3>
           <ul className="more">
             {moreProjects.map((p) => (
-              <li key={p.name} data-glass>
+              <SpotlightCard as="li" key={p.name}>
                 <Ext href={p.href}>{p.name}</Ext>
                 <p>{p.what}</p>
                 <p className="stack">{p.stack}</p>
-              </li>
+              </SpotlightCard>
             ))}
           </ul>
           <p className="aside">
@@ -150,14 +168,25 @@ export default function Home() {
         <section id="research" data-power className="wrap section split" aria-labelledby="res-h">
           <div>
             <h2 id="res-h">Research</h2>
-            <article className="paper" data-glass>
+            <SpotlightCard as="article" className="paper">
               <h3>
-                <Ext href={research.href}>{research.title}</Ext>
+                <Ext href={research.href}>
+                  {/* Hyphenated terms like BE-PS stay on one line. */}
+                  {research.title.split(/(\S+-\S+)/).map((part, i) =>
+                    i % 2 ? (
+                      <span key={i} className="nb">
+                        {part}
+                      </span>
+                    ) : (
+                      part
+                    ),
+                  )}
+                </Ext>
               </h3>
               <p className="venue">{research.venue}</p>
               <p>{research.authors}.</p>
               <p>{research.note}</p>
-            </article>
+            </SpotlightCard>
           </div>
           <div>
             <h2>Recognition</h2>
@@ -175,8 +204,9 @@ export default function Home() {
               // eslint-disable-next-line @next/next/no-img-element
               <img src={person.photo} alt="Rajeet Ash" width={320} height={320} />
             ) : (
-              <div className="photo-slot" role="img" aria-label="Space for a photo of Rajeet Ash">
-                <span aria-hidden="true">RA</span>
+              <div className="photo-mark">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/r.png" alt="Rajeet Ash's logo, a letter R breaking into shards" width={460} height={460} loading="lazy" />
               </div>
             )}
           </div>

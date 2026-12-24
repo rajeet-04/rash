@@ -51,6 +51,7 @@ export default function Cursor() {
     }
 
     const tick = () => {
+      raf = 0
       let tx = p.x
       let ty = p.y
       if (locked && locked.isConnected) {
@@ -77,7 +78,12 @@ export default function Cursor() {
         r.y += r.vy
       }
       place(ring.current, r.x, r.y)
-      raf = requestAnimationFrame(tick)
+      // Sleep once the ring has caught up; a move, a scroll or a new target wakes it.
+      const settled = Math.hypot(tx - r.x, ty - r.y) < 0.1 && Math.hypot(r.vx, r.vy) < 0.05
+      if (!settled) raf = requestAnimationFrame(tick)
+    }
+    const wake = () => {
+      if (!raf) raf = requestAnimationFrame(tick)
     }
 
     const lock = (el: Element) => {
@@ -106,6 +112,7 @@ export default function Cursor() {
         if (t) lock(t)
         else unlock()
       }
+      wake()
     }
     const onLeave = (e: PointerEvent) => {
       if (!e.relatedTarget) {
@@ -124,11 +131,13 @@ export default function Cursor() {
     window.addEventListener('pointerdown', onDown, { passive: true })
     window.addEventListener('pointerup', onUp, { passive: true })
     window.addEventListener('pointercancel', onUp, { passive: true })
+    // A locked target can move under a still pointer when the page scrolls.
+    window.addEventListener('scroll', wake, { passive: true })
     frame(16, 16)
-    raf = requestAnimationFrame(tick)
 
     return () => {
       cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', wake)
       window.removeEventListener('pointermove', onMove)
       document.removeEventListener('pointerout', onLeave)
       window.removeEventListener('pointerdown', onDown)

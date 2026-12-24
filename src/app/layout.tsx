@@ -1,6 +1,18 @@
 import type { Metadata, Viewport } from 'next'
-import '@fontsource-variable/archivo/wdth.css'
+import localFont from 'next/font/local'
 import './globals.css'
+
+// Archivo with its width axis, from the fontsource package. Loading it through next/font
+// preloads the file, so the title doesn't wait for the stylesheet to ask for it.
+const archivo = localFont({
+  src: '../../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2',
+  weight: '100 900',
+  display: 'swap',
+  variable: '--font-archivo',
+  declarations: [{ prop: 'font-stretch', value: '62% 125%' }],
+  // globals.css already has a fallback face fitted to Archivo.
+  adjustFontFallback: false,
+})
 
 const title = 'Rajeet Ash, Robotics & AI Engineer'
 const description =
@@ -32,9 +44,17 @@ export const viewport: Viewport = {
   colorScheme: 'dark',
 }
 
+// Runs before the first paint, so a reload in the same session never flashes the intro screen.
+// The key matches SEEN_KEY in Loader.tsx.
+const introSeen =
+  "try{if(sessionStorage.getItem('portfolio:intro-seen'))document.documentElement.setAttribute('data-intro-seen','')}catch(e){}"
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={archivo.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: introSeen }} />
+      </head>
       <body>{children}</body>
     </html>
   )

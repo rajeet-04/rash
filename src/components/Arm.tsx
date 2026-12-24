@@ -94,6 +94,34 @@ export default function Arm() {
     }
 
     let moved = false
+    let visible = true
+    let raf = 0
+
+    // Runs only while the arm is on its way somewhere, and stops when it gets there.
+    const tick = () => {
+      raf = 0
+      const c = current.current
+      const t = target.current
+      const nx = c.x + (t.x - c.x) * 0.12
+      const ny = c.y + (t.y - c.y) * 0.12
+      if (Math.abs(nx - c.x) <= 0.05 && Math.abs(ny - c.y) <= 0.05) return
+      current.current = { x: nx, y: ny }
+      setPose(solve(nx, ny))
+      raf = requestAnimationFrame(tick)
+    }
+    const wake = () => {
+      if (!raf && !reduce && visible) raf = requestAnimationFrame(tick)
+    }
+    const io = new IntersectionObserver((entries) => {
+      visible = entries[entries.length - 1].isIntersecting
+      wake()
+    })
+    io.observe(svg)
+
+    const onLoaderDone = () => {
+      if (!moved) target.current = { ...REST }
+      wake()
+    }
 
     // The one moment of unprompted motion: the arm unfolds to its rest pose on load.
     if (reduce) {
@@ -103,13 +131,15 @@ export default function Arm() {
     } else if (!loaderState.done && document.querySelector('.loader')) {
       // Unfold once the loading screen has cleared, so the move is seen.
       // If the pointer has already moved, keep following it instead.
-      window.addEventListener(LOADER_DONE, () => !moved && (target.current = { ...REST }), { once: true })
+      window.addEventListener(LOADER_DONE, onLoaderDone, { once: true })
     } else {
       target.current = { ...REST }
+      wake()
     }
 
     const onMove = (e: PointerEvent) => {
       if (e.pointerType === 'touch' && e.type === 'pointermove' && !e.isPrimary) return
+      if (!visible) return
       moved = true
       const p = toLocal(e.clientX, e.clientY)
       target.current = p
@@ -118,6 +148,7 @@ export default function Arm() {
         current.current = p
         setPose(solve(p.x, p.y))
       }
+      wake()
     }
     let gripTimer = 0
     const onDown = (e: PointerEvent) => {
@@ -129,22 +160,10 @@ export default function Arm() {
     window.addEventListener('pointermove', onMove, { passive: true })
     window.addEventListener('pointerdown', onDown, { passive: true })
 
-    let raf = 0
-    const tick = () => {
-      const c = current.current
-      const t = target.current
-      const nx = c.x + (t.x - c.x) * 0.12
-      const ny = c.y + (t.y - c.y) * 0.12
-      if (Math.abs(nx - c.x) > 0.05 || Math.abs(ny - c.y) > 0.05) {
-        current.current = { x: nx, y: ny }
-        setPose(solve(nx, ny))
-      }
-      raf = requestAnimationFrame(tick)
-    }
-    if (!reduce) raf = requestAnimationFrame(tick)
-
     return () => {
       cancelAnimationFrame(raf)
+      io.disconnect()
+      window.removeEventListener(LOADER_DONE, onLoaderDone)
       window.removeEventListener('pointermove', onMove)
       window.removeEventListener('pointerdown', onDown)
       window.clearTimeout(gripTimer)

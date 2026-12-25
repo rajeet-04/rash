@@ -78,7 +78,7 @@
     "stars": 5,
     "forks": 0,
     "language": "TypeScript",
-    "lastUpdated": "2026-12-24T10:14:30Z",
+    "lastUpdated": "2026-12-25T10:23:31Z",
     "isPublic": true,
     "featured": false,
     "status": "Active"
@@ -96,7 +96,7 @@
     "stars": 0,
     "forks": 1,
     "language": "Python",
-    "lastUpdated": "2026-12-22T18:24:34Z",
+    "lastUpdated": "2026-12-25T18:35:14Z",
     "isPublic": true,
     "featured": false,
     "status": "Active"
@@ -111,10 +111,10 @@
     ],
     "liveUrl": "https://rajeet-04.github.io/rash/",
     "codeUrl": "https://github.com/rajeet-04/rash",
-    "stars": 0,
+    "stars": 1,
     "forks": 0,
     "language": "TypeScript",
-    "lastUpdated": "2026-12-24T14:29:47Z",
+    "lastUpdated": "2026-12-24T23:09:05Z",
     "isPublic": true,
     "featured": false,
     "status": "Active"
@@ -184,7 +184,7 @@
     "stars": 2,
     "forks": 0,
     "language": "Python",
-    "lastUpdated": "2026-12-24T20:50:50Z",
+    "lastUpdated": "2026-12-25T20:42:17Z",
     "isPublic": true,
     "featured": false,
     "status": "Active"
@@ -687,24 +687,6 @@
     "forks": 0,
     "language": "Dockerfile",
     "lastUpdated": "2025-03-08T06:51:36Z",
-    "isPublic": true,
-    "featured": false,
-    "status": "Active"
-  },
-  {
-    "id": "AI-traffic-system",
-    "title": "AI Traffic System",
-    "description": "A Python project.",
-    "category": "ai",
-    "technologies": [
-      "Python"
-    ],
-    "liveUrl": "https://github.com/rajeet-04/AI-traffic-system",
-    "codeUrl": "https://github.com/rajeet-04/AI-traffic-system",
-    "stars": 0,
-    "forks": 0,
-    "language": "Python",
-    "lastUpdated": "2025-12-24T09:27:45Z",
     "isPublic": true,
     "featured": false,
     "status": "Active"

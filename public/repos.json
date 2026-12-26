@@ -57,10 +57,10 @@
     ],
     "liveUrl": "https://github.com/rajeet-04/JUKES",
     "codeUrl": "https://github.com/rajeet-04/JUKES",
-    "stars": 6,
+    "stars": 7,
     "forks": 1,
     "language": "Kotlin",
-    "lastUpdated": "2026-12-22T20:19:40Z",
+    "lastUpdated": "2026-12-26T07:34:58Z",
     "isPublic": true,
     "featured": false,
     "status": "Active"
@@ -78,7 +78,7 @@
     "stars": 5,
     "forks": 0,
     "language": "TypeScript",
-    "lastUpdated": "2026-12-25T10:23:31Z",
+    "lastUpdated": "2026-12-26T09:50:40Z",
     "isPublic": true,
     "featured": false,
     "status": "Active"
@@ -114,7 +114,7 @@
     "stars": 1,
     "forks": 0,
     "language": "TypeScript",
-    "lastUpdated": "2026-12-24T23:09:05Z",
+    "lastUpdated": "2026-12-25T23:06:50Z",
     "isPublic": true,
     "featured": false,
     "status": "Active"
@@ -184,25 +184,7 @@
     "stars": 2,
     "forks": 0,
     "language": "Python",
-    "lastUpdated": "2026-12-25T20:42:17Z",
-    "isPublic": true,
-    "featured": false,
-    "status": "Active"
-  },
-  {
-    "id": "ringquad",
-    "title": "Ringquad",
-    "description": "A Python project.",
-    "category": "ai",
-    "technologies": [
-      "Python"
-    ],
-    "liveUrl": "https://github.com/rajeet-04/ringquad",
-    "codeUrl": "https://github.com/rajeet-04/ringquad",
-    "stars": 2,
-    "forks": 0,
-    "language": "Python",
-    "lastUpdated": "2026-11-26T04:36:47Z",
+    "lastUpdated": "2026-12-26T19:36:03Z",
     "isPublic": true,
     "featured": false,
     "status": "Active"
@@ -239,6 +221,24 @@
     "forks": 0,
     "language": "TypeScript",
     "lastUpdated": "2026-09-29T13:31:56Z",
+    "isPublic": true,
+    "featured": false,
+    "status": "Active"
+  },
+  {
+    "id": "ringquad",
+    "title": "Ringquad",
+    "description": "A Python project.",
+    "category": "ai",
+    "technologies": [
+      "Python"
+    ],
+    "liveUrl": "https://github.com/rajeet-04/ringquad",
+    "codeUrl": "https://github.com/rajeet-04/ringquad",
+    "stars": 2,
+    "forks": 0,
+    "language": "Python",
+    "lastUpdated": "2026-11-26T04:36:47Z",
     "isPublic": true,
     "featured": false,
     "status": "Active"

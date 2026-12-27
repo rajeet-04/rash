@@ -78,7 +78,7 @@
     "stars": 5,
     "forks": 0,
     "language": "TypeScript",
-    "lastUpdated": "2026-12-26T09:50:40Z",
+    "lastUpdated": "2026-12-27T10:10:46Z",
     "isPublic": true,
     "featured": false,
     "status": "Active"
@@ -114,7 +114,7 @@
     "stars": 1,
     "forks": 0,
     "language": "TypeScript",
-    "lastUpdated": "2026-12-25T23:06:50Z",
+    "lastUpdated": "2026-12-26T22:13:46Z",
     "isPublic": true,
     "featured": false,
     "status": "Active"
@@ -138,6 +138,22 @@
     "status": "Active"
   },
   {
+    "id": "TinyColor",
+    "title": "TinyColor",
+    "description": "Fast, small color manipulation and conversion for JavaScript",
+    "category": "web",
+    "technologies": [],
+    "liveUrl": "https://bgrins.github.io/TinyColor/",
+    "codeUrl": "https://github.com/rajeet-04/TinyColor",
+    "stars": 1,
+    "forks": 0,
+    "language": null,
+    "lastUpdated": "2026-08-03T17:14:03Z",
+    "isPublic": true,
+    "featured": false,
+    "status": "Active"
+  },
+  {
     "id": "INTENTFENCE",
     "title": "INTENTFENCE",
     "description": "A Python project.",
@@ -156,22 +172,6 @@
     "status": "Active"
   },
   {
-    "id": "TinyColor",
-    "title": "TinyColor",
-    "description": "Fast, small color manipulation and conversion for JavaScript",
-    "category": "web",
-    "technologies": [],
-    "liveUrl": "https://bgrins.github.io/TinyColor/",
-    "codeUrl": "https://github.com/rajeet-04/TinyColor",
-    "stars": 1,
-    "forks": 0,
-    "language": null,
-    "lastUpdated": "2026-08-03T17:14:03Z",
-    "isPublic": true,
-    "featured": false,
-    "status": "Active"
-  },
-  {
     "id": "TIDE_BACKEND",
     "title": "TIDE BACKEND",
     "description": "A Python project.",
@@ -184,7 +184,7 @@
     "stars": 2,
     "forks": 0,
     "language": "Python",
-    "lastUpdated": "2026-12-26T19:36:03Z",
+    "lastUpdated": "2026-12-27T19:47:15Z",
     "isPublic": true,
     "featured": false,
     "status": "Active"

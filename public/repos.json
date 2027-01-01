@@ -78,7 +78,7 @@
     "stars": 5,
     "forks": 0,
     "language": "TypeScript",
-    "lastUpdated": "2026-12-31T10:45:01Z",
+    "lastUpdated": "2027-01-01T10:57:47Z",
     "isPublic": true,
     "featured": false,
     "status": "Active"
@@ -114,7 +114,7 @@
     "stars": 1,
     "forks": 0,
     "language": "TypeScript",
-    "lastUpdated": "2026-12-30T23:52:22Z",
+    "lastUpdated": "2026-12-31T23:48:09Z",
     "isPublic": true,
     "featured": false,
     "status": "Active"
@@ -166,7 +166,7 @@
     "stars": 2,
     "forks": 0,
     "language": "Python",
-    "lastUpdated": "2026-12-31T21:33:20Z",
+    "lastUpdated": "2027-01-01T21:51:25Z",
     "isPublic": true,
     "featured": false,
     "status": "Active"
@@ -530,24 +530,6 @@
     "status": "Active"
   },
   {
-    "id": "sync-video-backend",
-    "title": "Sync Video Backend",
-    "description": "A JavaScript project.",
-    "category": "web",
-    "technologies": [
-      "JavaScript"
-    ],
-    "liveUrl": "https://github.com/rajeet-04/sync-video-backend",
-    "codeUrl": "https://github.com/rajeet-04/sync-video-backend",
-    "stars": 0,
-    "forks": 0,
-    "language": "JavaScript",
-    "lastUpdated": "2026-01-01T16:46:32Z",
-    "isPublic": true,
-    "featured": false,
-    "status": "Active"
-  },
-  {
     "id": "pre-cita",
     "title": "Pre Cita",
     "description": "A TypeScript project.",
@@ -597,24 +579,6 @@
     "forks": 0,
     "language": "TypeScript",
     "lastUpdated": "2026-03-27T02:53:42Z",
-    "isPublic": true,
-    "featured": false,
-    "status": "Active"
-  },
-  {
-    "id": "BlindUnfold",
-    "title": "BlindUnfold",
-    "description": "A Realtime Vision for Visually Impaired Students",
-    "category": "web",
-    "technologies": [
-      "TypeScript"
-    ],
-    "liveUrl": "https://github.com/rajeet-04/BlindUnfold",
-    "codeUrl": "https://github.com/rajeet-04/BlindUnfold",
-    "stars": 2,
-    "forks": 2,
-    "language": "TypeScript",
-    "lastUpdated": "2025-12-31T12:19:10Z",
     "isPublic": true,
     "featured": false,
     "status": "Active"
@@ -687,6 +651,24 @@
     "forks": 0,
     "language": "Dockerfile",
     "lastUpdated": "2025-03-08T06:51:36Z",
+    "isPublic": true,
+    "featured": false,
+    "status": "Active"
+  },
+  {
+    "id": "sync-video-backend",
+    "title": "Sync Video Backend",
+    "description": "A JavaScript project.",
+    "category": "web",
+    "technologies": [
+      "JavaScript"
+    ],
+    "liveUrl": "https://github.com/rajeet-04/sync-video-backend",
+    "codeUrl": "https://github.com/rajeet-04/sync-video-backend",
+    "stars": 0,
+    "forks": 0,
+    "language": "JavaScript",
+    "lastUpdated": "2026-01-01T16:46:32Z",
     "isPublic": true,
     "featured": false,
     "status": "Active"
